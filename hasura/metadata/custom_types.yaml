@@ -1,0 +1,13 @@
+custom_types:
+  input_objects: []
+  objects:
+    - name: MessageResponse
+      fields:
+        - name: success
+          type: Boolean!
+        - name: message
+          type: String!
+        - name: error
+          type: String
+  scalars: []
+  enums: []

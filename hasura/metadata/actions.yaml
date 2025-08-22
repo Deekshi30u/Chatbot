@@ -1,0 +1,18 @@
+actions:
+  - name: sendMessage
+    definition:
+      kind: synchronous
+      handler: "{{NHOST_WORKFLOW_URL}}/webhook/chatbot"
+      forward_client_headers: true
+      headers:
+        - name: Authorization
+          value: "Bearer {{NHOST_WORKFLOW_API_KEY}}"
+    permissions:
+      - role: user
+    type: mutation
+    arguments:
+      - name: chat_id
+        type: uuid!
+      - name: content
+        type: String!
+    output_type: MessageResponse
